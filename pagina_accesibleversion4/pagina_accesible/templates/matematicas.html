@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Módulo Matemáticas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header role="banner">
+        <h1 aria-label=" Módulo de Matemáticas."> Modulo de Matemáticas</h1>
+        <div id="voice-indicator" aria-label="Comandos de voz habilitados">
+            🎙️
+        </div>
+    </header>
+    <main role="main" id="matematicas-page">
+        <div class="video-container">
+                      <video id="video-player-accessible" 
+                   tabindex="0" 
+                   aria-label="Video de matemáticas sobre números." 
+                   role="application"
+                   width="649" 
+                   height="365"
+                   controls>
+                   <source src="{{ url_for('static', filename='videos/numeros.mp4') }}" type="video/mp4">
+                   Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+       
+        <a href="{{ url_for('index') }}" 
+            class="next-button module-link"
+           aria-label="Botón: Volver al menú principal.">
+            Volver al Menú
+        </a>
+
+        <a href=" {{ url_for('registro') }} "
+        class="next-button module-link"
+        aria-label="Botón: Siguiente pantalla. Continuar al módulo de registro de usuario.">
+        Registro
+        </a>
+
+        <section class="accessibility-controls">
+			<h2>Controles de Accesibilidad</h2>
+			<button class="control-btn" data-action="speed" data-value="slow" aria-label="Botón: Reducir velocidad de descripción de audio.">Velocidad Lenta</button>
+			<button class="control-btn" data-action="speed" data-value="normal" aria-label="Botón: Velocidad de descripción de audio Normal.">Velocidad Normal</button>
+			<button class="control-btn" data-action="speed" data-value="fast" aria-label="Botón: Aumentar velocidad de descripción de audio.">Velocidad Rápida</button>
+			<button class="control-btn" data-action="volume" data-value="up" aria-label="Botón: Subir volumen del audio.">Subir Volumen</button>
+			<button class="control-btn" data-action="volume" data-value="down" aria-label="Botón: Bajar volumen del audio.">Bajar Volumen</button>
+		</section>
+    </main>
+    <script src="{{ url_for('static', filename='js/mate.js') }}"></script>
+</body>
+</html>

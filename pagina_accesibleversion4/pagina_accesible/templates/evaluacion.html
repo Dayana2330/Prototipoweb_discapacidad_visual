@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Evaluación Auditiva - ¿Cuántas veces oyes el perro?</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+<body>
+    <header role="banner">
+        <h1 id="main-heading" aria-label="Pantalla de Evaluación Auditiva."> 
+            Evaluación Auditiva
+        </h1>
+    </header>
+
+    <main role="main">
+        <section class="evaluation-section" aria-labelledby="eval-heading">
+            
+
+            <div class="video-container">
+                      <video id="video-player-evaluacion" 
+                   tabindex="0" 
+                   aria-label="Video de matemáticas sobre números." 
+                   role="application"
+                   width="649" 
+                   height="365"
+                   controls>
+                   <source src="{{ url_for('static', filename='videos/evaluacion1.mp4') }}" type="video/mp4">
+                   Tu navegador no soporta el elemento de video.
+            </video>
+        </div>
+            
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul role="alert" aria-live="assertive">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+
+            <div class="audio-controls">
+                <p id="instruction-text" tabindex="0" 
+                   data-description="Esta es una evaluación;para saber cómo te vamos a evaluar, necesitas decir el comando mágico: “Reproducir video”, así podrás ver las instrucciones que te explican todo paso a paso">
+                    Escucha atentamente el sonido.
+                </p>
+      
+            </div>
+
+            <p class="options-text" aria-live="polite" id="options-label">
+                Las opciones de respuesta son: Uno, Dos, Tres.
+            </p>
+
+            <form id="answer-form" method="POST" action="{{ url_for('evaluacion') }}">
+                <div class="options-container">
+                    
+                    <button type="submit" name="respuesta" value="uno" class="module-link" 
+                            aria-label="Opción uno, un solo ladrido.">
+                        1
+                    </button>
+                    
+                    <button type="submit" name="respuesta" value="dos" class="module-link" 
+                            aria-label="Opción dos, dos ladridos.">
+                        2
+                    </button>
+                    
+                    <button type="submit" name="respuesta" value="tres" class="module-link" 
+                            aria-label="Opción tres, tres ladridos.">
+                        3
+                    </button>
+                    
+                </div>
+            </form>
+        </section>
+        <section class="accessibility-controls">
+			<h2>Controles de Accesibilidad</h2>
+			<button class="control-btn" data-action="speed" data-value="slow" aria-label="Botón: Reducir velocidad de descripción de audio.">Velocidad Lenta</button>
+			<button class="control-btn" data-action="speed" data-value="normal" aria-label="Botón: Velocidad de descripción de audio Normal.">Velocidad Normal</button>
+			<button class="control-btn" data-action="speed" data-value="fast" aria-label="Botón: Aumentar velocidad de descripción de audio.">Velocidad Rápida</button>
+			<button class="control-btn" data-action="volume" data-value="up" aria-label="Botón: Subir volumen del audio.">Subir Volumen</button>
+			<button class="control-btn" data-action="volume" data-value="down" aria-label="Botón: Bajar volumen del audio.">Bajar Volumen</button>
+		</section>
+        </main>
+    
+    <script src="{{ url_for('static', filename='js/evalu.js') }}"></script>
+    <script>
+        // --- 1. CONFIGURACIÓN DEL AUDIO Y VOZ INICIAL ---
+        const dogSound = document.getElementById('dog-sound');
+        const initialInstruction = document.getElementById('instruction-text').getAttribute('data-description');
+        
+        // Texto de las opciones para ser leído después del sonido
+        const optionsInstruction = "tienes las siguientes opciones: opción uno. un solo ladrido. opción dos. dos ladridos. opción tres. tres ladridos. Dime cuál opción crees que es la correcta.";
+
+        // Inicia la instrucción inicial tan pronto como la página cargue
+        window.onload = function() {
+            if (typeof speak === 'function') {
+                speak(initialInstruction);
+            }
+        };
+
+        // Evento que se dispara cuando el audio finaliza (ÉXITO)
+        dogSound.addEventListener('ended', function() {
+            // Apenas termina el sonido, se dice la instrucción de las opciones
+            if (typeof speak === 'function') {
+                speak(optionsInstruction);
+            }
+        });
+
+
+    </script>
+    <script src="{{ url_for('static', filename='js/mate.js') }}"></script>
+</body>
+</html>

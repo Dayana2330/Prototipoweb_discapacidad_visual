@@ -1,0 +1,266 @@
+/* Estilos Base y Reset */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9; /* Fondo claro */
+    color: #333;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #4CAF50; /* Color primario */
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+h1, h2 {
+    color: #242626; /* Color de encabezados oscuro y accesible */
+    margin-top: 0;
+}
+
+/* Estilo Base para Enlaces (A) - Puede ser el botón Volver si no tiene clase module-link */
+a {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #00796b; /* Color de botón accesible */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    text-decoration: none;
+}
+
+.options-text {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* 2. Estilos para el contenedor de los botones (div.options-container) */
+.options-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+h3 {
+    color: #242626; /* Color de encabezados oscuro y accesible */
+    margin-top: 0;
+    text-align: center;
+}
+
+ul[role="alert"] {
+    /* Lista de mensajes de flash */
+    max-width: 600px;
+    margin: 20px auto;
+    text-align: center;
+    list-style: none;
+    padding: 10px;
+}
+
+/* 2. Centrar el contenedor de las instrucciones (.audio-controls) */
+.audio-controls {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* 3. Estilo para el texto de la instrucción (p#instruction-text) */
+#instruction-text {
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+}
+/* Controles de Accesibilidad */
+.accessibility-controls {
+    padding: 20px;
+    background-color: #e0f2f1; /* Fondo ligero para los controles */
+    border-bottom: 3px solid #b2dfdb;
+    text-align: center;
+    margin-top: 40px; /* Separación clara de la caja de login */
+    border-top: 3px solid #b2dfdb;
+}
+
+.control-btn {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    background-color: #00796b; /* Color de botón accesible */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.control-btn:hover, .control-btn:focus {
+    background-color: #004d40;
+    outline: 3px solid #ffeb3b; /* Foco visible */
+}
+
+/* Tarjetas de Módulos (Contenedor .modules) */
+.modules {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 20px;
+    min-height: 80vh;
+}
+
+/* Tarjeta de Módulo/Registro (.module-card) */
+.module-card {
+    background-color: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 20px auto;
+    padding: 30px; /* Espaciado interno */
+    width: auto;
+    max-width: 400px; /* Límitar el ancho */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch; /* Estirar elementos hijos (inputs, forms, labels) */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.module-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    border: 2px solid #00796b; /* Resaltar al pasar el mouse */
+}
+
+.module-card img {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* ************************************************************ */
+/* MODIFICACIONES CLAVE: TAMAÑO Y ESPACIADO DE BOTONES DE REGISTRO */
+/* ************************************************************ */
+
+/* 1. Estilo para los botones/enlaces que aplican a las tarjetas */
+.module-link {
+    padding: 8px 15px; /* REDUCIDO para botón más pequeño */
+    margin: 5px; /* REDUCIDO para menor separación */
+    font-size: 14px; /* REDUCIDO para botón más pequeño */
+    cursor: pointer;
+    background-color: #00796b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    display: inline-block; /* Asegura que el botón se ajuste al contenido */
+    width: auto;
+}
+
+.module-link:hover, .module-link:focus {
+    background-color: #004d40;
+    outline: 3px solid #ffeb3b; /* Foco visible */
+}
+
+/* 2. Ajuste al contenedor de los dos botones principales para apilarlos y centrarlos */
+.dual-action-buttons {
+    display: flex;
+    flex-direction: column; /* Apilar los botones verticalmente */
+    align-items: center; /* Centrar los botones más pequeños */
+    gap: 1px;
+    margin: 5px auto; /* Margen vertical mínimo */
+}
+
+/* 3. Reducir el margen de los contenedores de formulario para juntar Guardar e Historial */
+#user-registration-form,
+#user-historial-form {
+    margin: 5px 0; /* Margen vertical reducido para acercar los botones */
+    width: 100%; /* Asegura que la forma ocupe el ancho disponible */
+}
+
+/* 4. SOBRESCRIBIR REGLA CONFLICTIVA para que los botones de registro sean más pequeños */
+.module-card form button[type="submit"] {
+    width: auto; /* Permite que el botón se ajuste a su contenido (quita el 100%) */
+    margin-top: 5px; /* Reducir de 20px a 5px */
+    padding: 8px 15px; /* Usar el padding reducido de .module-link */
+}
+/* ************************************************************ */
+/* ************************************************************ */
+
+#voice-indicator {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+}
+
+.video-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.video-container iframe {
+    max-width: 100%;
+    width: 800px;
+    height: 450px;
+    display: block;
+}
+
+.back-link {
+    display: block;
+    margin-bottom: 20px;
+}
+
+/* Reglas originales para inputs de registro */
+.module-card form label {
+    text-align: left;
+    display: block;
+    margin-top: 10px;
+}
+
+/* Se corrigió la selección de input para incluir type="tel" */
+.module-card form input[type="text"],
+.module-card form input[type="tel"] {
+    width: 90%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+
+/* Estilos necesarios para la disposición de la evaluación */
+.image-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 0;
+}
+.assessment-image {
+    max-width: 150px;
+    height: auto;
+}
+.response-form {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.skip-link {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 1000;
+    transform: translateY(-150%);
+    transition: transform 0.3s;
+}
+.skip-link:focus {
+    transform: translateY(0);
+}

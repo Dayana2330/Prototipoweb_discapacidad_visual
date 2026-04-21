@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Historial de Evaluaciones - DISCA IA</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+</head>
+<body>
+    
+    <header role="banner">
+        <h1 id="main-heading" aria-label="Pantalla de Historial de Evaluaciones."> 
+            Historial de Evaluaciones
+        </h1>
+       
+    </header>
+    
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div role="status" aria-live="polite" class="messages" tabindex="-1">
+                {% for category, message in messages %}
+                    <div class="message {{ category }}" role="{{ 'alert' if category == 'error' or category == 'warning' else 'status' }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main role="main" class="modules">
+        <section class="module-card" aria-labelledby="historial-heading"> 
+            <h2 id="historial-heading">Resumen de Evaluaciones</h2>
+            
+            {% if conteo is not none %}
+            <h3>Has completado **{{ conteo }}** evaluaciones hasta la fecha.</h3>
+            {% endif %}
+
+            {% if historial %}
+                <p>A continuación, se presenta el registro de todas tus evaluaciones, ordenadas por fecha (la más reciente primero).</p>
+                
+                <table class="tabla-historial" aria-describedby="historial-desc">
+                    <caption>Tabla que muestra la fecha y el resultado de cada evaluación realizada.</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Fecha y Hora</th>
+                            <th scope="col">Nivel de Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for evaluacion in historial %}
+                        <tr>
+                            <td>{{ evaluacion['fecha_evaluacion'] }}</td>
+                            <td>
+                                <span 
+                                    {% if evaluacion['resultado'] == 'Excelente' %} 
+                                        style="font-weight: bold; color: green;"
+                                    {% elif evaluacion['resultado'] == 'Bajo' %}
+                                        style="font-weight: bold; color: red;"
+                                    {% endif %}
+                                    >
+                                    {{ evaluacion['resultado'] }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+
+            {% else %}
+                <div class="message warning" role="alert">
+                    <p>No se encontraron evaluaciones registradas para este documento de identidad.</p>
+                    <p>Por favor, ve a la sección de Evaluación para comenzar.</p>
+                </div>
+            {% endif %}
+           <a href="{{ url_for('registro') }}"class="module-link">Volver a Registro</a> 
+            
+            <a href="{{ url_for('evaluacion') }}"class="module-link">Volver a Evaluar</a>
+
+        </section>
+
+          
+            
+        
+            <section class="accessibility-controls">
+			<h2>Controles de Accesibilidad</h2>
+			<button class="control-btn" data-action="speed" data-value="slow" aria-label="Botón: Reducir velocidad de descripción de audio.">Velocidad Lenta</button>
+			<button class="control-btn" data-action="speed" data-value="normal" aria-label="Botón: Velocidad de descripción de audio Normal.">Velocidad Normal</button>
+			<button class="control-btn" data-action="speed" data-value="fast" aria-label="Botón: Aumentar velocidad de descripción de audio.">Velocidad Rápida</button>
+			<button class="control-btn" data-action="volume" data-value="up" aria-label="Botón: Subir volumen del audio.">Subir Volumen</button>
+			<button class="control-btn" data-action="volume" data-value="down" aria-label="Botón: Bajar volumen del audio.">Bajar Volumen</button>
+		</section>
+
+
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/historial.js') }}"></script>
+    
+    <footer>
+        <p><small>© 2024 DISCA IA. Un esfuerzo por la Accesibilidad Web.</small></p>
+    </footer>
+
+</body>
+</html>

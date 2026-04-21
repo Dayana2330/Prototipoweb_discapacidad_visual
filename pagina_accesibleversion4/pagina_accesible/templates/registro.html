@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header role="banner">
+        <h1 id="main-heading" aria-label="Pantalla de Registro."> 
+            Registro de Usuario / Inicio de Sesión
+        </h1>
+        <div id="voice-indicator" aria-label="Comandos de voz habilitados">
+        </div>
+    </header>
+    <main role="main" class="modules"> 
+        <section class="module-card" aria-labelledby="registration-heading"> 
+            <h2 id="registration-heading">Ingreso de Datos Asistido</h2>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul role="alert" aria-live="assertive">
+                    {% for category, message in messages %}
+                        <li class="{{ category }}">{{ message }}</li>
+                    {% endfor %}
+                    </ul>
+                {% endif %}
+            {% endwith %}
+
+            <label for="user-name-input">Nombre del Niño/a:</label>
+            <input type="text"
+                    id="user-name-input"
+                    name="nombre_visible"
+                    placeholder="Nombre Completo"
+                    required
+                    aria-required="true"
+                    data-description="Campo de texto para ingresar el nombre completo del niño. Se requiere asistencia de un adulto."
+                    tabindex="0"
+                    **pattern="[A-Za-zñÑáéíóúÁÉÍÓÚ\s]+"**>
+            
+            <label for="doc-id-input">Documento de Identidad del Adulto:</label>
+            <input **type="tel"**
+                    id="doc-id-input"
+                    name="documento_identidad_visible"
+                    placeholder="Número de Identificación"
+                    required
+                    aria-required="true"
+                    data-description="Campo de texto para ingresar el documento de identidad del adulto responsable. Este campo es obligatorio."
+                    tabindex="0"
+                    **pattern="[0-9]+"**>
+            
+            <p>Presiona una de las siguientes opciones:</p>
+
+            <div class="dual-action-buttons">
+                
+                <form id="user-registration-form" method="POST" action="{{ url_for('registro') }}">
+                    <input type="hidden" name="nombre" id="nombre-eval">
+                    <input type="hidden" name="documento_identidad" id="doc-eval">
+                    
+                    <button type="submit" 
+                            id="save-button-evaluacion"
+                            class="module-link"
+                            aria-label="Botón de Guardar Registro e Iniciar Evaluación.">
+                        Guardar e Iniciar Evaluación
+                    </button>
+                </form>
+                
+                <form id="user-historial-form" method="POST" action="{{ url_for('historial_login') }}">
+                    <input type="hidden" name="nombre" id="nombre-hist">
+                    <input type="hidden" name="documento_identidad" id="doc-hist">
+
+                    <button type="submit" 
+                            id="historial-button"
+                            class="module-link"
+                            aria-label="Botón: ir a  historial. ">
+                        ir a Historial
+                    </button>
+                </form>
+            </div>
+            
+            <a href="{{ url_for('matematicas') }}" 
+                class="next-button module-link"
+                aria-label="Botón: Volver al modulo matematicas."
+                >
+                Volver
+            </a>
+            
+        </section> 
+        <section class="accessibility-controls">
+            <h2>Controles de Accesibilidad</h2>
+            <button class="control-btn" data-action="speed" data-value="slow" aria-label="Botón: Reducir velocidad de descripción de audio.">Velocidad Lenta</button>
+            <button class="control-btn" data-action="speed" data-value="normal" aria-label="Botón: Velocidad de descripción de audio Normal.">Velocidad Normal</button>
+            <button class="control-btn" data-action="speed" data-value="fast" aria-label="Botón: Aumentar velocidad de descripción de audio.">Velocidad Rápida</button>
+            <button class="control-btn" data-action="volume" data-value="up" aria-label="Botón: Subir volumen del audio.">Subir Volumen</button>
+            <button class="control-btn" data-action="volume" data-value="down" aria-label="Botón: Bajar volumen del audio.">Bajar Volumen</button>
+        </section>
+    </main>
+    
+    <script src="{{ url_for('static', filename='js/registro_script.js') }}"></script>
+    
+    
+</body>
+</html>
